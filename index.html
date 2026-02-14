@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background: linear-gradient(to top, #ffd1dc, #fff);
+  text-align: center;
+  overflow: hidden;
+}
+
+h1 {
+  margin-top: 80px;
+  color: #ff3d7f;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #444;
+  padding: 0 20px;
+}
+
+button {
+  padding: 15px 35px;
+  font-size: 20px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  margin: 15px;
+  position: relative;
+}
+
+#yesBtn {
+  background: #ff3d7f;
+  color: white;
+}
+
+#noBtn {
+  background: #555;
+  color: white;
+  position: absolute;
+}
+
+/* Sections */
+.section {
+  display: none;
+  margin-top: 50px;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 24px;
+  animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-800px);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- QUESTION PAGE -->
+<div id="question">
+  <h1>Will you be my Valentine? 💕</h1>
+  <button id="yesBtn" onclick="showYes()">YES 💖</button>
+  <button id="noBtn">NO 💔</button>
+</div>
+
+<!-- YES PAGE -->
+<div id="yesPage" class="section">
+  <h1>You said YES 🥺💖</h1>
+
+  <p>
+    Mr. Leonardo Alonso,<br><br>
+
+    First of all — congratulations.<br>
+    You’re the first man I ever asked to be my Valentine.<br>
+    Yeah… I mean the first and the last man. ♡<br><br>
+
+    It genuinely took me <i>so much</i> time to make this website,
+    because I wanted our first Valentine’s Day to be perfect. 💕<br><br>
+
+    Anyway, I just want to say that you mean the world to me.
+    I honestly don’t know what I would do without you.
+    When I imagine how happy you are in the picture I hold in my mind,
+    it makes me the happiest I’ve ever felt.
+    I truly can’t imagine life without you.<br><br>
+
+    I can’t wait for our date — especially our first kiss.
+    But not just that.
+    I want to do everything we’ve imagined together:
+    living together, midnight snacks,
+    and of course our dream date. 🌙🍨<br><br>
+
+    I can’t wait for the day we walk together at night,
+    holding hands, eating ice cream.
+    Dancing and singing in the kitchen while cooking.
+    You teaching me soccer.
+    Playing video games together. 🎮⚽<br><br>
+
+    I want to give you all the love you deserve in this world.<br><br>
+
+    Today isn’t just Valentine’s Day —
+    it’s also officially 9 months of us talking
+    and 8 months of our relationship. 💖<br><br>
+
+    We’ve faced so much together in just 9 months,
+    and just like these months,
+    I promise I’ll always stay with you
+    in your good days and your bad days.
+    I’ll always support you.<br><br>
+
+    You’re my favourite person.
+    I love you so, so much. ♡<br><br>
+
+    So yes — this Valentine’s Day,
+    and honestly many more after that,
+    I want them all to be with you. 💌
+  </p>
+</div>
+
+<!-- NO PAGE (almost impossible to reach 😈) -->
+<div id="noPage" class="section">
+  <h1>HOW DID YOU EVEN CLICK THIS 😭💔</h1>
+</div>
+
+<script>
+function showYes() {
+  document.getElementById("question").style.display = "none";
+  document.getElementById("yesPage").style.display = "block";
+}
+
+// Make NO button run away
+const noBtn = document.getElementById("noBtn");
+
+function moveNoButton() {
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("touchstart", moveNoButton);
+
+// Floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 350);
+</script>
+
+</body>
+</html>
